@@ -1,0 +1,329 @@
+/* -------------------- VARIÁVEIS -------------------- */
+:root {
+  --dark: #020617;
+  --dark2: rgba(15, 23, 42, 0.6);
+  --accent: #47c5ff;
+  --accent2: #7dd3fc;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --radius: 18px;
+  --max-width: 1080px;
+  --gradient: linear-gradient(135deg, #1e3a8a, #47c5ff);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* -------------------- RESET -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* -------------------- BASE -------------------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0a0f2d, #020617);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* -------------------- NEBULA -------------------- */
+.nebula {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #6a00ff55, transparent 70%);
+  filter: blur(120px);
+  animation: nebulaMove 18s infinite alternate ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nebula:nth-child(1) { top: -100px; left: -100px; }
+.nebula:nth-child(2) { bottom: -150px; right: -150px; background: radial-gradient(circle, #00eaff55, transparent 70%); }
+.nebula:nth-child(3) { top: 40%; left: 60%; background: radial-gradient(circle, #ff009955, transparent 70%); }
+
+@keyframes nebulaMove {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, -80px) scale(1.25); }
+}
+
+/* -------------------- ESTRELAS -------------------- */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ffffff55;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .2; }
+  50% { opacity: 1; }
+}
+
+/* -------------------- SHOOTING STAR -------------------- */
+.shooting-star {
+  position: fixed;
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(to bottom, white, transparent);
+  opacity: 0.8;
+  transform: rotate(45deg);
+  animation: shoot 2s linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes shoot {
+  0% { transform: translate(-200px, -200px) rotate(45deg); opacity: 1; }
+  100% { transform: translate(800px, 800px) rotate(45deg); opacity: 0; }
+}
+
+/* -------------------- PARTICLES -------------------- */
+.particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: floatUp 10s linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-120vh) scale(0.4); opacity: 0; }
+}
+
+/* -------------------- HEADER -------------------- */
+header {
+  padding: 40px 20px;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.logo {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* -------------------- HERO -------------------- */
+.hero {
+  text-align: center;
+  padding: 120px 20px 90px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+  background: var(--gradient);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✂️ Removido o ::after e a animação shine para tirar o brilho que atravessa o texto */
+
+/* -------------------- TEXTO HERO -------------------- */
+.hero p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+/* -------------------- BOTÃO -------------------- */
+.btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #3ea8ff, #7dd3fc);
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 4px 25px rgba(66, 153, 255, 0.35);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(66, 153, 255, 0.55);
+}
+
+/* -------------------- CONTAINER -------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* -------------------- GLASS -------------------- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 40px 30px;
+  border-radius: var(--radius);
+  margin-top: 40px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+/* -------------------- TÍTULOS -------------------- */
+h2 {
+  font-size: 2rem;
+  background: linear-gradient(120deg, #7dd3fc, #47c5ff);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  margin-bottom: 18px;
+}
+
+/* -------------------- LISTAS -------------------- */
+.list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list li {
+  margin-bottom: 10px;
+  padding-left: 22px;
+  position: relative;
+}
+
+.list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent2);
+}
+
+/* -------------------- FORMULÁRIO -------------------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+input,
+select {
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid #1e293b;
+  background: #0f172a;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.success-message {
+  display: none;
+  background: #00df9a;
+  padding: 12px 18px;
+  color: #022c22;
+  border-radius: var(--radius);
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+/* -------------------- REVEAL SCROLL -------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------- QUEM VAI TE GUIAR -------------------- */
+.guia-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.guia-foto {
+  width: 180px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+}
+
+/* -------------------- FOOTER -------------------- */
+.footer {
+  margin-top: 60px;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(16px);
+  position: relative;
+  z-index: 2;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* -------------------- RESPONSIVO -------------------- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 20px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .guia-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .guia-foto {
+    width: 80%;
+    max-width: 300px;
+  }
+}
